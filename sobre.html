@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Nahauia - Lo-fi, chuva e música</title>
+    <meta name="description" content="Página sobre o Nahauia: projeto lo-fi com chuva, música e relaxamento.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H18LSXD99L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H18LSXD99L');
+</script>
+    <style>
+body {
+    opacity: 0;
+    transition: opacity 2s ease;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #1e1e1e;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+body.loaded {
+    opacity: 1;
+}
+        a {
+            color: #00ffff;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+     #btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  cursor: pointer;
+}
+     
+     
+    </style>
+</head>
+<body>
+    <audio id="music" autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()" id="btn">
+⏸️
+</button>
+    <h1>Sobre Nahauia</h1>
+    <p>Bem-vindo! Este é o meu projeto lo-fi para relaxar e estudar, criado em poucos dias. 🎧🌧️</p>
+    <p>Meu objetivo é aprender web development e deixar o site cada vez mais interativo e bonito.</p>
+    <a href="index.html">← Voltar para a página principal</a>
+    <!-- Palavras-chave para SEO -->
+<p style="display:none;">
+sobre nahauia, lo-fi, música relax, chuva, estudo, página sobre, site lo-fi, relaxamento, projeto web, música de fundo
+</p>
+<script>
+function toggleMusic() {
+  const music = document.getElementById("music");
+  const btn = document.getElementById("btn");
+
+  if (music.paused) {
+    music.play();
+    btn.innerText = "⏸️";
+  } else {
+    music.pause();
+    btn.innerText = "▶️";
+  }
+}
+</script>
+    <script>
+window.onload = () => {
+  document.body.classList.add("loaded");
+};
+</script>
+</body>
+</html>

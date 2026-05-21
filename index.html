@@ -1,52 +1,753 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Nahauia</title>
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-    }
 
-    img {
-      width: 100vw;
-      height: 100vh;
-      object-fit: cover;
-    }
-      
-      .rain {
+<title>Nahauia - Lo-fi para estudar, relaxar com chuva e música online</title>
+
+<meta charset="UTF-8">
+<meta name="description" content="Nahauia é um site lo-fi com música relaxante, chuva e ambiente calmo perfeito para estudar, focar e relaxar online.">
+
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="favicon.ico">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Nahauia - Lo-fi para estudar e relaxar">
+<meta property="og:description" content="Site lo-fi com música, chuva e ambiente relaxante para foco e estudo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nahauia.ct.ws/">
+<meta property="og:image" content="thumbnail.jpg">
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H18LSXD99L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H18LSXD99L');
+</script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+<link rel="shortcut icon" href="icon.ico">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.rain {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-background: url('rain.jpeg');
-  animation: rain 0.5s linear infinite;
+  background: url('rain.jpeg');
+  background-repeat: repeat;
   opacity: 0.4;
-  animation: rain 0.2s linear infinite;
+  animation: rain 0.7s ease-in-out infinite;
+  z-index: 1;
+}
+    
+#btn, #clock, .titulo, #volumeControl, #btnRelaxar, .sobre-link, .seo-text, #visitCounter, #fraseDoDia {
+  z-index: 2;
+}
+    
+@keyframes rain {
+  0% {
+    background-position: 0 0;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    background-position: 0 45px;
+    opacity: 0.3;
+  }
 }
 
-@keyframes rain {
-  from { background-position: 0 0; }
-  to { background-position: 0 100px; }
+#btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  cursor: pointer;
 }
-  </style>
+
+#clock {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+  font-size: 20px;
+  font-family: monospace;
+  background: rgba(0,0,0,0.4);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+a.sobre-link {
+  color: #00ffff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.seo-text {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  opacity: 0.6;
+  font-size: 14px;
+}
+    
+@keyframes lightning {
+  0% { background-color: rgba(255,255,255,0); }
+  50% { background-color: rgba(255,255,255,0.7); }
+  100% { background-color: rgba(255,255,255,0); }
+}
+
+.lightning {
+  position: fixed;
+  top:0;
+  left:0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: lightning 0.1s linear infinite;
+  opacity: 0;
+}
+    
+#volumeControl {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0,0,0,0.5);
+  padding: 8px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
+}
+input[type=range] {
+  width: 100px;
+  background: transparent;
+}
+    
+@keyframes fadeSoft {
+  0% { opacity: 0.6; text-shadow: 0 0 0px #fff; }
+  100% { opacity: 1; text-shadow: 0 0 8px #aaf; }
+}
+.titulo {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  color: white;
+  font-family: 'Courier New', monospace;
+  font-size: 22px;
+  background: rgba(0,0,0,0.3);
+  padding: 8px 16px;
+  border-radius: 30px;
+  animation: fadeSoft 2s infinite alternate;
+  pointer-events: none;
+}
+
+/* ============================================
+   MEDIA QUERIES - NAHAUIA RESPONSIVO
+   Arthur, isso aqui cobre 99,9% dos dispositivos
+   ============================================ */
+
+/* 1️⃣ TELAS PEQUENAS (celular antigo, dobrável fechado, etc) */
+@media (max-width: 480px) {
+  .titulo {
+    font-size: 12px;
+    top: 8px;
+    left: 8px;
+    padding: 4px 10px;
+  }
+  
+  #btn {
+    top: 8px;
+    right: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  #volumeControl {
+    bottom: 80px;
+    left: 8px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  
+  #btnRelaxar {
+    bottom: 8px;
+    left: 8px;
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+  
+  #clock {
+    bottom: 8px;
+    right: 8px;
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  
+  .seo-text {
+    display: none;
+  }
+  
+  #visitCounter {
+    bottom: 45px !important;
+    right: 8px !important;
+    font-size: 8px !important;
+    padding: 2px 5px !important;
+  }
+  
+  #playlistBox {
+    bottom: 70px !important;
+    right: 8px !important;
+    font-size: 8px !important;
+    padding: 4px 8px !important;
+  }
+  
+  #modalRelaxar {
+    width: 90% !important;
+    padding: 15px !important;
+  }
+  
+  #modalRelaxar h2 {
+    font-size: 18px;
+  }
+  
+  #modalRelaxar p {
+    font-size: 12px;
+  }
+  
+  #miniJogo {
+    font-size: 12px !important;
+    padding: 8px !important;
+  }
+}
+
+/* 2️⃣ CELULARES PADRÃO (iPhone SE a Galaxy S23, 481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .titulo {
+    font-size: 16px;
+    top: 10px;
+    left: 10px;
+    padding: 5px 12px;
+  }
+  
+  #btn {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  #volumeControl {
+    bottom: 85px;
+    left: 10px;
+    font-size: 11px;
+  }
+  
+  #btnRelaxar {
+    bottom: 10px;
+    left: 10px;
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  
+  #clock {
+    bottom: 10px;
+    right: 10px;
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+  
+  .seo-text {
+    display: none;
+  }
+  
+  #visitCounter {
+    bottom: 50px !important;
+    right: 10px !important;
+    font-size: 9px !important;
+  }
+  
+  #playlistBox {
+    bottom: 75px !important;
+    right: 10px !important;
+    font-size: 9px !important;
+  }
+  
+  #modalRelaxar {
+    width: 85% !important;
+    padding: 20px !important;
+  }
+}
+
+/* 3️⃣ TABLETS (iPad Mini, Galaxy Tab, 769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .titulo {
+    font-size: 20px;
+  }
+  
+  #btn {
+    font-size: 16px;
+  }
+  
+  #volumeControl {
+    bottom: 25px;
+    font-size: 13px;
+  }
+  
+  #btnRelaxar {
+    bottom: 20px;
+    left: 20px;
+  }
+  
+  .seo-text {
+    font-size: 11px;
+    opacity: 0.4;
+  }
+  
+  #visitCounter {
+    font-size: 11px !important;
+  }
+  
+  #playlistBox {
+    font-size: 11px !important;
+  }
+}
+
+/* 4️⃣ TABLETS GRANDES E NOTEBOOKS PEQUENOS (1025px - 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .titulo {
+    font-size: 20px;
+  }
+  
+  #btn {
+    font-size: 16px;
+  }
+  
+  #volumeControl {
+    bottom: 25px;
+  }
+  
+  #btnRelaxar {
+    bottom: 20px;
+  }
+}
+
+/* 5️⃣ DESKTOP PADRÃO (1281px - 1920px) */
+@media (min-width: 1281px) and (max-width: 1920px) {
+  /* Layout normal, sem ajustes (seu CSS original já funciona aqui) */
+  .titulo {
+    font-size: 22px;
+  }
+  
+  #btn {
+    font-size: 18px;
+  }
+}
+
+/* 6️⃣ TELAS GRANDES (2K, 4K, monitores ultra-wide, 1921px+) */
+@media (min-width: 1921px) {
+  .titulo {
+    font-size: 28px;
+    top: 30px;
+    left: 30px;
+  }
+  
+  #btn {
+    font-size: 24px;
+    top: 30px;
+    right: 30px;
+    padding: 15px 20px;
+  }
+  
+  #volumeControl {
+    bottom: 35px;
+    left: 30px;
+    font-size: 18px;
+    padding: 12px 18px;
+  }
+  
+  #btnRelaxar {
+    bottom: 30px;
+    left: 180px;
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+  
+  #clock {
+    bottom: 30px;
+    right: 30px;
+    font-size: 24px;
+    padding: 12px 18px;
+  }
+  
+  #visitCounter {
+    font-size: 16px !important;
+    padding: 8px 15px !important;
+  }
+  
+  #playlistBox {
+    font-size: 16px !important;
+    padding: 12px 18px !important;
+  }
+  
+  .seo-text {
+    font-size: 18px;
+    opacity: 0.5;
+  }
+}
+
+/* 7️⃣ TELAS EM MODO PAISAGEM (landscape) - útil pra jogos/vídeos */
+@media (orientation: landscape) and (max-height: 600px) {
+  .titulo {
+    font-size: 14px;
+    top: 5px;
+    left: 5px;
+  }
+  
+  #btn {
+    top: 5px;
+    right: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  
+  #volumeControl {
+    bottom: 10px;
+    left: 5px;
+    font-size: 10px;
+  }
+  
+  #btnRelaxar {
+    bottom: 5px;
+    left: 60px;
+    font-size: 10px;
+  }
+  
+  #clock {
+    bottom: 5px;
+    right: 5px;
+    font-size: 10px;
+  }
+  
+  #modalRelaxar {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}
+
+/* 8️⃣ TELAS DE ALTA DENSIDADE (Retina, OLED, etc) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .rain {
+    background-size: 200px 200px;
+  }
+  
+  .titulo {
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 9️⃣ MODO NOTURNO (se o usuário tiver configurado no sistema) */
+@media (prefers-color-scheme: dark) {
+  /* Seu site já é escuro, então não precisa de ajuste, mas vou deixar aqui pra garantir */
+  .lightning {
+    animation-duration: 0.15s;
+  }
+}
+
+/* 🔟 MODO COM CONTRASTE FORÇADO (acessibilidade) */
+@media (forced-colors: active) {
+  #btn, #btnRelaxar, .sobre-link, #miniJogo {
+    border: 2px solid currentColor;
+  }
+  
+  .lightning {
+    opacity: 0.3;
+  }
+}
+    
+    
+</style>
+
 </head>
 
 <body>
 
-<img src="lofi.gif">
-<div class="rain"></div>
+<img src="lofi.gif" alt="Quarto lo-fi com chuva e ambiente relaxante">
 
-<audio id="music" loop>
-  <source src="musica.mp3" type="audio/mpeg">
+<div class="rain"></div>
+    
+<div id="startScreen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); color:white; display:flex; align-items:center; justify-content:center; flex-direction:column; z-index:999; font-family:sans-serif; backdrop-filter:blur(8px);">
+  <div class="titulo">🌙 nahauia</div>
+  <p>Clique em qualquer lugar para começar a relaxar</p>
+  <small>som de chuva + música lo-fi</small>
+</div>
+
+<div class="seo-text">
+  Lo-fi music, relaxing sounds, chill vibes, study music, Nahauia
+</div>
+
+<div id="clock"></div>
+
+<audio id="music">
+  <source src="musica1.mp3" type="audio/mpeg">
 </audio>
 
+<button onclick="toggleMusic()" id="btn">▶️</button>
+<div id="volumeControl">
+  🔊 <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+</div>
+
+<p style="position:fixed; bottom:50px; left:10px; color:white;">
+  Conheça a página Sobre Nahauia: 
+  <a class="sobre-link" href="sobre.html" target="_blank">https://nahauia.ct.ws/sobre.html</a>
+</p>
+
+<div id="playlistBox" style="position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); padding: 10px 15px; border-radius: 20px; font-size: 12px; z-index: 2;">
+  <strong>🎵 Playlist</strong><br>
+  <span id="musicaAtualNome">Carregando...</span>
+</div>
+
+<button id="btnRelaxar" style="position: fixed; bottom: 20px; left: 150px; background: rgba(0,0,0,0.5); border: none; color: white; padding: 8px 16px; border-radius: 40px; cursor: pointer; z-index: 2; backdrop-filter: blur(4px);">
+  🧘 Como relaxar
+</button>
+
+<div id="modalRelaxar" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10,12,18,0.95); backdrop-filter: blur(20px); color: white; padding: 30px; border-radius: 32px; max-width: 90%; width: 450px; z-index: 1000; text-align: center; border: 1px solid #ffd966; font-family: monospace;">
+  <h2 style="color: #ffd966;">🧘 Como relaxar no Nahauia</h2>
+  <p>1. Feche os olhos por 30 segundos. Escute a chuva.<br>
+     2. Respire fundo: inspire em 4 tempos, solte em 6.<br>
+     3. Deixe a música te levar. Não force nada.<br>
+     4. Se quiser, faça o joguinho da respiração (logo ali).<br>
+     5. Fique aqui o tempo que precisar.
+  </p>
+  <div id="miniJogo" style="margin: 20px auto; background: #1e2a3a; padding: 12px; border-radius: 60px; display: inline-block; cursor: pointer; width: 80%;">
+    🫁 JOGO DA RESPIRAÇÃO: clique para inspirar 🌬️
+  </div>
+  <button onclick="document.getElementById('modalRelaxar').style.display='none'" style="margin-top: 20px; background: #ffb347; border: none; padding: 8px 24px; border-radius: 40px; font-weight: bold;">Fechar</button>
+</div>
+
 <script>
-document.body.addEventListener("click", function () {
-  document.getElementById("music").play();
+// ============================================
+// PLAYER DE MÚSICA + PLAYLIST
+// ============================================
+const playlist = [
+  { src: "musica1.mp3", nome: "🎧 Lo-fi Chill" },
+  { src: "musica2.mp3", nome: "🌧️ Chuva e Piano" },
+  { src: "musica3.mp3", nome: "🌙 Noite Serena" },
+  { src: "musica4.mp3", nome: "☕ Café e Estudo" }
+];
+let musicaAtual = 0;
+const music = document.getElementById("music");
+const btn = document.getElementById("btn");
+
+function atualizarNomeMusica() {
+  const nomeSpan = document.getElementById("musicaAtualNome");
+  if (nomeSpan) nomeSpan.innerHTML = playlist[musicaAtual].nome;
+}
+
+function tocarMusica(indice) {
+  if (!playlist[indice]) return;
+  music.src = playlist[indice].src;
+  music.load();
+  atualizarNomeMusica();
+  music.play().catch(e => console.log("Play automático bloqueado"));
+}
+
+music.onended = function() {
+  musicaAtual = (musicaAtual + 1) % playlist.length;
+  tocarMusica(musicaAtual);
+};
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    if (btn) btn.innerText = "⏸️";
+  } else {
+    music.pause();
+    if (btn) btn.innerText = "▶️";
+  }
+}
+
+document.body.addEventListener("click", function() {
+  const startScreen = document.getElementById('startScreen');
+  if(startScreen) startScreen.style.display = 'none';
+  if (music.paused) music.play().catch(e => console.log);
 });
+
+tocarMusica(0);
+window.addEventListener("load", () => { if (btn) btn.innerText = "⏸️"; });
+
+// ============================================
+// RELÓGIO
+// ============================================
+function updateClock() {
+  const now = new Date();
+  let h = now.getHours();
+  let m = now.getMinutes();
+  if (m < 10) m = "0" + m;
+  document.getElementById("clock").innerText = h + ":" + m;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ============================================
+// CARREGAR TELA
+// ============================================
+window.onload = () => { document.body.classList.add("loaded"); };
+
+// ============================================
+// RELÂMPAGO + CHUVA
+// ============================================
+const body = document.body;
+function randomLightning() {
+  const lightning = document.createElement('div');
+  lightning.className = 'lightning';
+  body.appendChild(lightning);
+  setTimeout(() => { if(body.contains(lightning)) body.removeChild(lightning); }, 200);
+  setTimeout(randomLightning, 20000 + Math.random()*20000);
+}
+randomLightning();
+
+const rain = document.querySelector('.rain');
+document.addEventListener('mousemove', e => {
+  const x = e.clientX / window.innerWidth;
+  rain.style.opacity = 0.2 + x*0.5;
+});
+
+// ============================================
+// VOLUME
+// ============================================
+const volumeSlider = document.getElementById('volume');
+volumeSlider.addEventListener('input', () => { music.volume = volumeSlider.value; });
+
+// ============================================
+// MODAL RELAXAR E JOGO DA RESPIRAÇÃO (UNIFICADO)
+// ============================================
+const btnRelaxar = document.getElementById('btnRelaxar');
+const modal = document.getElementById('modalRelaxar');
+if (btnRelaxar && modal) {
+  btnRelaxar.addEventListener('click', () => { modal.style.display = 'flex'; });
+  window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+}
+
+let respirando = false;
+let respiracaoTimerGlobal;
+const miniJogo = document.getElementById('miniJogo');
+if (miniJogo) {
+  miniJogo.addEventListener('click', () => {
+    if (respirando) return;
+    respirando = true;
+    let estado = 'inspirar';
+    let contagem = 4;
+    miniJogo.innerHTML = '🌬️ INSPIRE... 4 segundos';
+    if (respiracaoTimerGlobal) clearInterval(respiracaoTimerGlobal);
+    respiracaoTimerGlobal = setInterval(() => {
+      if (estado === 'inspirar') {
+        contagem--;
+        miniJogo.innerHTML = `🌬️ INSPIRE... ${contagem}`;
+        if (contagem <= 0) {
+          estado = 'expirar';
+          contagem = 6;
+          miniJogo.innerHTML = `💨 EXPIRE... ${contagem}`;
+        }
+      } else {
+        contagem--;
+        miniJogo.innerHTML = `💨 EXPIRE... ${contagem}`;
+        if (contagem <= 0) {
+          clearInterval(respiracaoTimerGlobal);
+          respirando = false;
+          miniJogo.innerHTML = '🫁 Clique para outra rodada 🌬️';
+        }
+      }
+    }, 1000);
+  });
+}
+</script>
+
+<!-- Firebase SDK (versão 9, a moderna) -->
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
+  import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
+  import { getDatabase, ref, get, set, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBI_Q7GQoQS4NvfnEZw6HJmXr1ZqEZVvsw",
+    authDomain: "nahauia1cat.firebaseapp.com",
+    projectId: "nahauia1cat",
+    storageBucket: "nahauia1cat.firebasestorage.app",
+    messagingSenderId: "341697521350",
+    appId: "1:341697521350:web:5a94e780f68580ded759c7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  signInAnonymously(auth).catch(console.error);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const contadorRef = ref(db, 'contador/visitas');
+      const userContadoRef = ref(db, `usuarios_contados/${user.uid}`);
+      get(userContadoRef).then((snapshot) => {
+        if (!snapshot.exists()) {
+          runTransaction(contadorRef, (current) => (current || 0) + 1).then(() => set(userContadoRef, true)).catch(console.error);
+        }
+      });
+
+      let contadorElement = document.getElementById('visitCounter');
+      if (!contadorElement) {
+        contadorElement = document.createElement('div');
+        contadorElement.id = 'visitCounter';
+        contadorElement.style.position = 'fixed';
+        contadorElement.style.bottom = '10px';
+        contadorElement.style.right = '10px';
+        contadorElement.style.color = 'white';
+        contadorElement.style.backgroundColor = 'rgba(0,0,0,0.5)';
+        contadorElement.style.padding = '5px 10px';
+        contadorElement.style.borderRadius = '10px';
+        contadorElement.style.fontSize = '12px';
+        contadorElement.style.zIndex = '999';
+        document.body.appendChild(contadorElement);
+      }
+      onValue(contadorRef, (snapshot) => {
+        const total = snapshot.val() || 0;
+        contadorElement.innerText = `🌧️ Visitantes únicos: ${total}`;
+      });
+    }
+  });
 </script>
 
 </body>
